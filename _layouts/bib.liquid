@@ -52,13 +52,12 @@
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
+      {% assign equal_first_count = entry.equal_first | plus: 0 %}
+      {%- capture equal_first_marker -%}<span style="color:var(--global-theme-color)">*</span>{%- endcapture -%}
 
       {% assign author_array_limit = author_array_size %}
       {% if site.max_author_limit and author_array_size > site.max_author_limit %}
         {% assign author_array_limit = site.max_author_limit %}
-      {% endif %}
-      {% if entry.equal_first %}
-        {% assign author_array_limit = entry.equal_first %}
       {% endif %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
       {% if more_authors <= 3 %}
@@ -101,9 +100,6 @@
             {{- author.first }}
             {{ author_last_html -}}
           </em>
-          {%- if entry.equal_first -%}
-            <span style="color:var(--global-theme-color)">*</span>
-          {%- endif -%}
         {%- else -%}
           {%- if coauthor_url -%}
             <a href="{{ coauthor_url }}">
@@ -114,9 +110,9 @@
             {{- author.first }}
             {{ author_last_html -}}
           {% endif %}
-          {%- if entry.equal_first -%}
-            <span style="color:var(--global-theme-color)">*</span>
-          {%- endif -%}
+        {%- endif -%}
+        {%- if forloop.index <= equal_first_count -%}
+          {{- equal_first_marker -}}
         {%- endif -%}
       {% endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
@@ -128,12 +124,16 @@
         {%- endif -%}
         {% assign more_authors_show = '' %}
         {%- for author in entry.author_array offset: author_array_limit -%}
-          {% assign more_authors_show = more_authors_show | append: author.first | append: ' ' | append: author.last %}
+          {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+          {% assign more_authors_show = more_authors_show | append: author.first | append: ' ' | append: author_last_html %}
+          {% assign author_position = author_array_limit | plus: forloop.index %}
+          {% if author_position <= equal_first_count %}
+            {% assign more_authors_show = more_authors_show | append: equal_first_marker %}
+          {% endif %}
           {% unless forloop.last %}
             {% assign more_authors_show = more_authors_show | append: ', ' %}
           {% endunless %}
         {%- endfor -%}
-        {%- assign more_authors_show = more_authors_show | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
         , and
         <span
           class="more-authors"
@@ -141,7 +141,7 @@
           onclick="
               var element = $(this);
               element.attr('title', '');
-              var more_authors_text = element.text() == '{{ more_authors_hide }}' ? '{{ more_authors_show }}' : '{{ more_authors_hide }}';
+              var more_authors_text = element.text() == '{{ more_authors_hide }}' ? {{ more_authors_show | jsonify | escape }} : '{{ more_authors_hide }}';
               var cursorPosition = 0;
               var textAdder = setInterval(function(){
                 element.html(more_authors_text.substring(0, cursorPosition + 1));
