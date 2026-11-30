@@ -80,6 +80,9 @@ ninja.data = [{
           section: "News",},{id: "news-i-will-be-a-panelist-on-the-opening-panel-trust-power-amp-amp-accountability-in-the-age-of-ai-at-qt-qonference-2026",
           title: 'I will be a panelist on the Opening Panel: Trust, Power &amp;amp;amp; Accountability...',
           description: "",
+          section: "News",},{id: "news-i-am-presenting-our-position-paper-model-evaluations-should-capture-normativity-not-only-morality-best-short-paper-award-at-the-mere-ai-workshop",
+          title: 'I am presenting our position paper Model Evaluations Should Capture Normativity, Not Only...',
+          description: "",
           section: "News",},{
         id: 'social-email',
         title: 'email',
