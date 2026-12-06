@@ -17,27 +17,27 @@
 "dalmia":
   - firstname: ["Siddharth", "S."]
     url: https://www.cs.cmu.edu/~sdalmia/
-    
+
 "mortensen":
   - firstname: ["David", "D.", "David R.", "D. R."]
     url: https://www.cs.cmu.edu/~dmortens/
-    
+
 "tsvetkov":
   - firstname: ["Yulia", "Y."]
     url: https://homes.cs.washington.edu/~yuliats/
-    
+
 "black":
   - firstname: ["Alan", "A.", "Alan W", "Alan W.", "A. W", "A. W."]
     url: http://www.cs.cmu.edu/~awb/
-    
+
 "rabinovich":
   - firstname: ["Ella", "E."]
     url: https://www.int.mta.ac.il/faculty-members/dr.-ella-rabinovich
-    
+
 "alpert-abrams":
   - firstname: ["Hannah", "H."]
     url: http://halperta.com/
-    
+
 "garrette":
   - firstname: ["Dan", "D."]
     url: http://www.dhgarrette.com/
