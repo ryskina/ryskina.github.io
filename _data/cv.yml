@@ -1,97 +1,130 @@
-# - title: General Information
-#   type: map
-#   contents:
-#     - name: Full Name
-#       value: Albert Einstein
-#     - name: Date of Birth
-#       value: 14th March 1879
-#     - name: Languages
-#       value: English, German
+cv:
+  name: Maria (Mariia) Ryskina
+  label: CIFAR AI Safety Postdoctoral Fellow
+  email: maria.ryskina@vectorinstitute.ai
+  location: Toronto, ON, Canada
+  image: ""
 
-# - title: Education
-#   type: time_table
-#   contents:
-#     - title: PhD
-#       institution: University of Zurich, Zurich, Switzerland
-#       year: 1905
-#       description:
-#         - Description 1.
-#         - Description 2.
-#         - title: Description 3.
-#           contents:
-#             - Sub-description 1.
-#             - Sub-description 2.
-#     - title: Federal teaching diploma
-#       institution: Eidgenössische Technische Hochschule, Zurich, Switzerland
-#       year: 1900
-#       description:
-#         - Description 1.
-#         - Description 2.
+  sections:
+    Education:
+      - institution: Carnegie Mellon University
+        area: Language and Information Technologies
+        degree: PhD
+        url: https://www.lti.cs.cmu.edu/
+        location: Pittsburgh, PA, USA
+        start_date: 2016
+        end_date: 2022
 
-# - title: Experience
-#   type: time_table
-#   contents:
-#     - title: Professor of Theoretical Physics
-#       institution: Institute for Advanced Study, Princeton University
-#       year: 1933 - 1955
-#       description:
-#         - Description 1.
-#         - Description 2.
-#         - title: Description 3.
-#           contents:
-#             - Sub-description 1.
-#             - Sub-description 2.
-#     - title: Visiting Professor
-#       institution: California Institute of Technology, Pasadena, California, US
-#       year: 1933
-#       description:
-#         - Description 1.
-#         - Description 2.
+      - institution: Skoltech
+        url: https://www.skoltech.ru/en/
+        location: Moscow, Russia
+        area: Information Technology
+        degree: MSc
+        start_date: 2014
+        end_date: 2016
 
-#     - title: Director
-#       institution: Kaiser Wilhelm Institute for Physics, Berlin, Germany.
-#       year: 1917-1933
+      - institution: Moscow Institute of Physics and Technology
+        location: Moscow, Russia
+        area: Applied Mathematics and Physics
+        degree: MSc
+        start_date: 2014
+        end_date: 2016
+      
+      - institution: Moscow Institute of Physics and Technology
+        location: Moscow, Russia
+        area: Applied Mathematics and Physics
+        studyType: BSc
+        start_date: 2010
+        end_date: 2014
 
-#     - title: Professor of Theoretical Physics
-#       institution: Karl-Ferdinand University, Prague, Czechoslovakia
-#       year: 1911 - 1917
-#       description:
+    Experience:
+      - company: Vector Institute for AI
+        url: https://vectorinstitute.ai/
+        position: CIFAR AI Safety Postdoctoral Fellow
+        location: Toronto, ON, Canada
+        start_date: 2025
+        end_date: 2027
+        highlights:
+          - "Areas: AI Alignment, Normativity"
+          - "Advisor: <a href='https://gillianhadfield.org/'>Gillian Hadfield</a>"
 
-#     - title: Associate Professor of Theoretical Physics
-#       institution: University of Zurich, Zurich, Switzerland
-#       year: 1909 - 1911
+      - company: McGovern Institute for Brain Research, MIT
+        url: https://mcgovern.mit.edu/
+        position: Postdoctoral Associate
+        location: Cambridge, MA, USA
+        start_date: 2024
+        end_date: 2022
+        highlights:
+          - "Areas: NeuroAI, Computational Cognitive Neuroscience"
+          - "Advisor: <a href='https://www.evlab.mit.edu/about-ev'>Ev Fedorenko</a>"
 
-# - title: Open Source Projects
-#   type: time_table
-#   contents:
-#     - title: <a href="https://github.com/alshedivat/al-folio">al-folio</a>
-#       year: 2015-now
-#       description: A beautiful, simple, clean, and responsive Jekyll theme for academics.
+      - company: Carnegie Mellon University
+        position: Graduate Research Assistant (PhD Student)
+        url: https://www.lti.cs.cmu.edu/
+        location: Pittsburgh, PA, USA
+        start_date: 2016
+        end_date: 2022
+        highlights:
+          - "Areas: Natural Language Processing, Computational Linguistics"
+          - "PhD Thesis: <a href='https://www.lti.cs.cmu.edu/people/alumni/alumni-thesis/ryskina-maria-phd.pdf'>Learning Computational Models of Non-Standard Language</a>"
+          - "Advisors: <a href='https://cseweb.ucsd.edu/~tberg/'>Taylor Berg-Kirkpatrick,</a> <a href='https://www.cs.cmu.edu/~hovy/'>Ed Hovy,</a> <a href='https://www.cs.cmu.edu/~mgormley/'>Matt Gormley</a>"
+ 
+      - company: DiDi Labs
+        position: Research Intern
+        start_date: 2020
+        end_date: 2020
+        highlights:
+          - "Mentor: <a href='https://kevincrawfordknight.github.io/index-old.html'>Kevin Knight</a>"
 
-# - title: Honors and Awards
-#   type: time_table
-#   contents:
-#     - year: 1921
-#       items:
-#         - Nobel Prize in Physics
-#         - Matteucci Medal
-#     - year: 2029
-#       items:
-#         - Max Planck Medal
+      - company: MIT CSAIL
+        url: https://groups.csail.mit.edu/infolab/
+        position: Visiting Graduate (MSc) Student
+        location: Cambridge, MA, USA
+        start_date: 2015
+        end_date: 2016
+        highlights:
+          - "Mentors: <a href='https://people.csail.mit.edu/boris/boris.html'>Boris Katz,</a> <a href='https://0xab.com/'>Andrei Barbu</a>"
 
-# - title: Academic Interests
-#   type: nested_list
-#   contents:
-#     - title: Topic 1.
-#       items:
-#         - Description 1.
-#         - Description 2.
-#     - title: Topic 2.
-#       items:
-#         - Description 1.
-#         - Description 2.
+      - company: Antiplagiat
+        position: Research Intern
+        location: Moscow, Russia
+        start_date: 2015
+        end_date: 2015
 
-# - title: Other Interests
-#   type: list
-#   contents:
-#     - <u>Hobbies:</u> Hobby 1, Hobby 2, etc.
+      - company: Dorodnitsyn Computing Centre
+        position: Undergraduate Student
+        location: Moscow, Russia
+        start_date: 2012
+        end_date: 2014
+        highlights:
+          - "Advisor: Konstantin Vorontsov"
+
+    Volunteer:
+      - company: Queer in AI
+        url: https://www.queerinai.com/
+        position: Core Organizer
+        start_date: 2022
+        highlights:
+          - Managing the <a href='https://www.queerinai.com/grad-app-aid'>Graduate Application Aid</a> program for 2SLGBTQIA+ students in STEM
+          - Co-organized Queer in AI workshops (NAACL 2022, ACL 2023) and socials (NAACL 2022, ACL 2023, ICML 2025, COLM 2025)
+
+
+      - company: ACM-W Toronto Professional Chapter
+        url: https://toronto.acm.org/
+        position: Treasurer & Founding Member
+        location: Toronto, ON, Canada
+        start_date: 2025
+        highlights:
+          - "Co-organized the <a href='https://womeninaisafety.toronto.acm.org/'>Women in AI Safety Workshop: ACM-W Annual Celebration</a>"
+
+    Interests:
+      - name: AI
+        icon: fa-solid fa-tag
+        keywords: "Natural Language Processing, AI Alignment & Normative Reasoning, Interpretability, NeuroAI"
+      - name: Linguistics
+        icon: fa-solid fa-tag
+        keywords: "Computational Linguistics, Language Change, Morphology"
+      - name: Cognitive Sciences
+        icon: fa-solid fa-tag
+        keywords: "Computational Cognitive Science, Normative Cognition, Computational Cognitive Neuroscience of Language"
+

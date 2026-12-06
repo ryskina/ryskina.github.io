@@ -1,0 +1,47 @@
+{% comment %}
+  Unified experience entry renderer for RenderCV and JSONResume, including volunteer entries.
+{% endcomment %}
+
+<ul class="card-text font-weight-light list-group list-group-flush cv-entry-list">
+  {% for entry in entries %}
+    {% assign organization = entry.name | default: entry.company | default: entry.organization | strip %}
+    {% assign position = entry.position | strip %}
+    {% assign heading = organization | default: position %}
+    <li class="list-group-item">
+      <div class="cv-entry">
+        <div>
+          {% if heading != '' %}
+            <h6 class="title font-weight-bold">
+              {% if entry.url %}
+                <a href="{{ entry.url }}">{{ heading }}</a>
+              {% else %}
+                {{ heading }}
+              {% endif %}
+            </h6>
+          {% endif %}
+
+          {% if organization != '' and position != '' %}
+            <h6 class="cv-entry-subtitle">{{ position }}</h6>
+          {% endif %}
+
+          {% if entry.summary %}
+            <h6 class="cv-entry-subtitle">
+              {{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}
+            </h6>
+          {% endif %}
+
+          {% if entry.highlights %}
+            <ul class="items">
+              {% for item in entry.highlights %}
+                <li class="cv-entry-highlight">
+                  <span class="item">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+        {% include cv/entry-meta.liquid entry=entry %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

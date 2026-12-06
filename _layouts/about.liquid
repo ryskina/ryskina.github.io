@@ -6,7 +6,7 @@ layout: default
     <h1 class="post-title">
       {% if site.title == 'blank' %}
         <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }} <span style="font-size:1.5rem; opacity:0.5">she/they</span> 
+          {{ site.last_name }} <span style="font-size:1.5rem; opacity:0.5">she/they</span> 
       {% else %}
         {{ site.title }}
       {% endif %}
@@ -42,10 +42,21 @@ layout: default
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
+      {% if page.announcements.scrollable %}
+        <style>
+          .about-news .table-responsive {
+            /* Override the news include's inline height limit. */
+            max-height: min(15rem, 50vw) !important;
+            overflow-y: auto;
+          }
+        </style>
+      {% endif %}
       <h2>
         <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
       </h2>
-      {% include news.liquid limit=true %}
+      <div class="about-news">
+        {% include news.liquid limit=true %}
+      </div>
     {% endif %}
 
     <!-- Latest posts -->
@@ -67,14 +78,18 @@ layout: default
     <!-- Social -->
     {% if page.social %}
       <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
+        <div class="contact-icons">{% social_links %}</div>
 
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
+      {% if site.plugins contains 'al_newsletter' %}
+        {% include plugins/al_newsletter_form_center_margin.liquid %}
+      {% else %}
+        {% include newsletter.liquid center=true %}
+      {% endif %}
     {% endif %}
   </article>
 </div>

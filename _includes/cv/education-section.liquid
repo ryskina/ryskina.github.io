@@ -1,0 +1,10 @@
+{% if include.entries.size > 0 %}
+  <a class="anchor" id="education"></a>
+  <div class="card mt-3 p-3">
+    <h3 class="card-title font-weight-medium">Education</h3>
+    <div>
+      {% assign entries = include.entries | al_cv_sort_by_date %}
+      {% include cv/education.liquid %}
+    </div>
+  </div>
+{% endif %}

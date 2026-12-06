@@ -52,8 +52,6 @@
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
-      {% assign equal_first_count = entry.equal_first | plus: 0 %}
-      {%- capture equal_first_marker -%}<span style="color:var(--global-theme-color)">*</span>{%- endcapture -%}
 
       {% assign author_array_limit = author_array_size %}
       {% if site.max_author_limit and author_array_size > site.max_author_limit %}
@@ -67,7 +65,6 @@
       {% if entry.display_authors %}
         {% assign author_array_limit = entry.display_authors %}
       {% endif %}
-
 
       {%- for author in entry.author_array limit: author_array_limit -%}
         {% assign author_is_self = false %}
@@ -111,9 +108,6 @@
             {{ author_last_html -}}
           {% endif %}
         {%- endif -%}
-        {%- if forloop.index <= equal_first_count -%}
-          {{- equal_first_marker -}}
-        {%- endif -%}
       {% endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
 
@@ -126,10 +120,6 @@
         {%- for author in entry.author_array offset: author_array_limit -%}
           {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
           {% assign more_authors_show = more_authors_show | append: author.first | append: ' ' | append: author_last_html %}
-          {% assign author_position = author_array_limit | plus: forloop.index %}
-          {% if author_position <= equal_first_count %}
-            {% assign more_authors_show = more_authors_show | append: equal_first_marker %}
-          {% endif %}
           {% unless forloop.last %}
             {% assign more_authors_show = more_authors_show | append: ', ' %}
           {% endunless %}
@@ -137,32 +127,53 @@
         , and
         <span
           class="more-authors"
-          title="click to view {{ more_authors_hide }}"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          data-collapsed-label="{{ more_authors_hide | escape }}"
+          data-author-names="{{ more_authors_show | escape }}"
+          onkeydown="
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              if (!event.repeat) this.click();
+            }
+          "
           onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '{{ more_authors_hide }}' ? {{ more_authors_show | jsonify | escape }} : '{{ more_authors_hide }}';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
+            const expanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', String(!expanded));
+            clearInterval(this.authorAnimation);
+            if (expanded) {
+              this.textContent = this.dataset.collapsedLabel;
+              return;
+            }
+
+            this.innerHTML = this.dataset.authorNames;
+            const delay = Number('{{ site.more_authors_animation_delay }}');
+            if (delay > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              const names = this.textContent;
+              let length = 0;
+              this.textContent = '';
+              this.authorAnimation = setInterval(() => {
+                this.textContent = names.slice(0, ++length);
+                if (length >= names.length) {
+                  clearInterval(this.authorAnimation);
+                  this.innerHTML = this.dataset.authorNames;
                 }
-            }, '{{ site.more_authors_animation_delay }}');
+              }, delay);
+            }
           "
         >
           {{- more_authors_hide -}}
         </span>
       {% endif %}
       {% if entry.annotation %}
-        <i
-          class="fa-solid fa-circle-info ml-1"
-          data-toggle="popover"
-          data-placement="top"
-          data-html="true"
-          data-content="{{ entry.annotation | escape }}"
-        >
-        </i>
+        {% assign annotation_id = entry.key | prepend: 'bib-annotation-' | escape %}
+        <button type="button" class="ml-1" popovertarget="{{ annotation_id }}" aria-label="Author annotation">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        </button>
+        <div id="{{ annotation_id }}" class="af-popover" style="position: fixed; pointer-events: auto;" popover>
+          {{ entry.annotation }}
+        </div>
       {% endif %}
     </div>
 
@@ -204,25 +215,19 @@
     </div>
 
     <!-- Links/Buttons -->
+    {% assign award_image = entry.award | strip %}
     <div class="links">
       {% if entry.award_name %}
-        {% if entry.award %}
-          <a class="award btn btn-sm z-depth-0" role="button">
-            {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
-          </a>
-        {% else %}
-          <a class="award btn btn-sm z-depth-0">
-            {{ entry.award_name }}
-          </a>
-        {% endif %}
-      {% endif %}
-      <!--
-      {% if entry.award %}
-        <a class="award btn btn-sm z-depth-0" role="button">
-          {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
+        <a
+          class="award btn btn-sm z-depth-0"
+          style="color: var(--global-theme-color); border-color: var(--global-theme-color);{% if award_image == '' %} text-decoration: none; cursor: default;{% endif %}"
+          {% if award_image != '' %}
+            role="button"
+          {% endif %}
+        >
+          {{- entry.award_name -}}
         </a>
       {% endif %}
-      -->
       {% if entry.abstract %}
         <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
       {% endif %}
@@ -370,20 +375,20 @@
       {% endif %}
     {% endif %}
 
-    {% if entry.award %}
+    {% if award_image != '' %}
       <!-- Hidden Award block -->
       <div class="award hidden d-print-inline">
-          {% assign entry_path = entry.award | prepend: '/assets/img/awards/' %}
-          {%
-            include figure.liquid
-            loading="eager"
-            path=entry_path
-            sizes = "200px"
-            class="preview z-depth-1 rounded"
-            zoomable=true
-            avoid_scaling=true
-            alt=entry.award
-          %}
+        {% assign entry_path = award_image | prepend: '/assets/img/awards/' %}
+        {%
+          include figure.liquid
+          loading="eager"
+          path=entry_path
+          sizes = "200px"
+          class="preview z-depth-1 rounded"
+          zoomable=true
+          avoid_scaling=true
+          alt=award_image
+        %}
       </div>
     {% endif %}
 
@@ -399,7 +404,7 @@
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 

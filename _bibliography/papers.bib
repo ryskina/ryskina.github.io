@@ -4,13 +4,12 @@
 @article{ryskina-etal-2026-normativity,
     abbr={MERe AI},
     title={Model Evaluations Should Capture Normativity, Not Only Morality},
-    author={Maria Ryskina and Rebekah A. Gelpí and Gillian K. Hadfield},
+    author={Maria Ryskina* and Rebekah A. Gelpí* and Gillian K. Hadfield},
     journal = {Presented at Machine Ethics and Reasoning in AI Workshop},
     abstract = {Artificial systems using large language models (LLMs) or multimodal vision-language models are increasingly autonomously performing tasks in which they can interact with and affect the world around them; for this reason, a pressing issue in the design and evaluation of these systems has been to understand and improve the extent to which these systems act in line with human morality. We argue that the focus on LLMs' adherence to moral principles should be broadened to capture models' capacity for normativity. Drawing from research in cognitive science, we emphasize that contextual and cultural differences in what people perceive as "moral" and "conventional" norms means that training models on moral reasoning may not guarantee generalization to desirable action across a wide range of everyday situations. Further, many existing evaluations fail to account for the gap between reasoning about an appropriate decision and actually acting upon it. We suggest that improving models' normative competence—the ability to anticipate whether a behaviour will be perceived as appropriate in a given social context—offers a more promising path to producing models that consistently act appropriately not only in settings that emphasize moral concern, but in a much broader group of human activities.},
     year={2026},
     pdf={https://mere-ai-workshop.com/2026/accepted-papers/ryskina-morality},
-    equal_first=2,
-    award_name={Best short paper},
+    award_name={Best Short Paper},
     slides={Slides | Model Evaluations Should Capture Normativity, Not Only Morality.pdf}
 }
 
@@ -42,12 +41,11 @@
   html="https://www.nature.com/articles/s42256-023-00729-y",
   abstract="The ability to generalize well is one of the primary desiderata for models of natural language processing (NLP), but what ‘good generalization’ entails and how it should be evaluated is not well understood. In this Analysis we present a taxonomy for characterizing and understanding generalization research in NLP. The proposed taxonomy is based on an extensive literature review and contains five axes along which generalization studies can differ: their main motivation, the type of generalization they aim to solve, the type of data shift they consider, the source by which this data shift originated, and the locus of the shift within the NLP modelling pipeline. We use our taxonomy to classify over 700 experiments, and we use the results to present an in-depth analysis that maps out the current state of generalization research in NLP and make recommendations for which areas deserve attention in the future.",
   website={https://genbench.org/},
-  display_authors = 3,
 }
 
 @article{ivanova2025elements,
     abbr={TACL},
-    author    = {Ivanova, Anna A. and Sathe, Aalok and Lipkin, Benjamin and Kumar, Unnathi and Radkani,
+    author    = {Ivanova*, Anna A. and Sathe*, Aalok and Lipkin*, Benjamin and Kumar, Unnathi and Radkani,
                 Setayesh and Clark, Thomas H. and Kauf, Carina and Hu, Jennifer and Pramod, R.~T. and
                 Grand, Gabriel and Paulun, Vivian C. and Ryskina, Maria and Aky\"{u}rek, Ekin and Wilcox,
                 Ethan and Rashid, Nafisa and Choshen, Leshem and Levy, Roger and Fedorenko, Evelina
@@ -70,7 +68,6 @@
     doi="10.1162/TACL.a.38",
     arxiv="2405.09605",
     website={https://ewok-core.github.io/},
-    equal_first = 3,
 }
 
 @inproceedings{ryskina-etal-2025-concepts-brain-llms,
@@ -116,8 +113,8 @@
 @inproceedings{batsuren-etal-2022-unimorph,
     abbr={LREC},
     title = "{U}ni{M}orph 4.0: {U}niversal {M}orphology",
-    author = "Batsuren, Khuyagbaatar  and
-      Goldman, Omer  and
+    author = "Batsuren*, Khuyagbaatar  and
+      Goldman*, Omer  and
       Khalifa, Salam  and
       Habash, Nizar  and
       Kiera{\'s}, Witold  and
@@ -220,7 +217,6 @@
     abstract = "The Universal Morphology (UniMorph) project is a collaborative effort providing broad-coverage instantiated normalized morphological inflection tables for hundreds of diverse world languages. The project comprises two major thrusts: a language-independent feature schema for rich morphological annotation, and a type-level resource of annotated data in diverse languages realizing that schema. This paper presents the expansions and improvements on several fronts that were made in the last couple of years (since McCarthy et al. (2020)). Collaborative efforts by numerous linguists have added 66 new languages, including 24 endangered languages. We have implemented several improvements to the extraction pipeline to tackle some issues, e.g., missing gender and macrons information. We have amended the schema to use a hierarchical structure that is needed for morphological phenomena like multiple-argument agreement and case stacking, while adding some missing morphological features to make the schema more inclusive.In light of the last UniMorph release, we also augmented the database with morpheme segmentation for 16 languages. Lastly, this new release makes a push towards inclusion of derivational morphology in UniMorph by enriching the data and annotation schema with instances representing derivational processes from MorphyNet.",
     data = "https://github.com/unimorph",
     pdf = "https://aclanthology.org/2022.lrec-1.89.pdf",
-    equal_first = 2,
     arxiv={2205.03608}
 }
 
@@ -246,8 +242,8 @@
 @inproceedings{pimentel-ryskina-etal-2021-sigmorphon,
     abbr={SIGMORPHON},
     title = "{SIGMORPHON} 2021 Shared Task on Morphological Reinflection: Generalization Across Languages",
-    author = "Pimentel, Tiago  and
-      Ryskina, Maria  and
+    author = "Pimentel*, Tiago  and
+      Ryskina*, Maria  and
       Mielke, Sabrina J.  and
       Wu, Shijie  and
       Chodroff, Eleanor  and
@@ -314,7 +310,6 @@
     abstract = "This year's iteration of the SIGMORPHON Shared Task on morphological reinflection focuses on typological diversity and cross-lingual variation of morphosyntactic features. In terms of the task, we enrich UniMorph with new data for 32 languages from 13 language families, with most of them being under-resourced: Kunwinjku, Classical Syriac, Arabic (Modern Standard, Egyptian, Gulf), Hebrew, Amharic, Aymara, Magahi, Braj, Kurdish (Central, Northern, Southern), Polish, Karelian, Livvi, Ludic, Veps, V{\~o}ro, Evenki, Xibe, Tuvan, Sakha, Turkish, Indonesian, Kodi, Seneca, Ash{\'a}ninka, Yanesha, Chukchi, Itelmen, Eibela. We evaluate six systems on the new data and conduct an extensive error analysis of the systems' predictions. Transformer-based models generally demonstrate superior performance on the majority of languages, achieving {\textgreater}90{\%} accuracy on 65{\%} of them. The languages on which systems yielded low accuracy are mainly under-resourced, with a limited amount of data. Most errors made by the systems are due to allomorphy, honorificity, and form variation. In addition, we observe that systems especially struggle to inflect multiword lemmas. The systems also produce misspelled forms or end up in repetitive loops (e.g., RNN-based models). Finally, we report a large drop in systems' performance on previously unseen lemmas.",
     pdf = "https://aclanthology.org/2021.sigmorphon-1.25.pdf",
     code = "https://github.com/sigmorphon/2021Task0",
-    equal_first = 2,
 }
 
 @inproceedings{ryskina-etal-2021-comparative,
@@ -402,34 +397,6 @@
     arxiv={2001.07740}
 }
 
-@inproceedings{opera-2019,
-    abbr={TAC},
-    title={OPERA: Operations-oriented Probabilistic Extraction, Reasoning, and Analysis},
-    author={Hovy, Eduard and 
-      Carbonell, Jaime and 
-      Chalupsky, Hans and
-      Gershman, Anatole and 
-      Hauptmann, Alex and 
-      Metze, Florian and 
-      Mitamura, Teruko and 
-      Sheikh, Zaid and 
-      Dangi, Ankit and 
-      Chaudhary, Aditi and
-      Chen, Xianyang and 
-      Kong, Xiang and 
-      Huang, Bernie and 
-      Medina, Salvador and 
-      Liu, Hector and 
-      Ma, Xuezhe and 
-      Ryskina, Maria and 
-      Sanabria, Ramon and
-      Gangal, Varun},
-    booktitle={Proc. Text Analysis Conference},
-    year={2019},
-    abstract = "The OPERA system of CMU and USC/ISI performs end-to-end information extraction from multiple media and languages (English, Russian, Ukrainian), integrates the results, builds Knowledge Bases about the domain, and does hypothesis creation and reasoning to answer questions.",
-    pdf={https://tac.nist.gov/publications/2019/participant.papers/TAC2019.OPERA.proceedings.pdf},
-}
-
 @inproceedings{ryskina-etal-2017-automatic,
     abbr={ACL},
     title = "Automatic Compositor Attribution in the First Folio of Shakespeare",
@@ -448,4 +415,14 @@
     poster={https://www.aclweb.org/anthology/attachments/P17-2065.Poster.pdf},
     pdf = "https://aclanthology.org/P17-2065.pdf",
     arxiv={1704.07875}
+}
+
+@phdthesis{ryskina-2022-thesis,
+  abbr={PhD Thesis},
+  title = {Learning Computational Models of Non-Standard Language},
+  author = {Maria Ryskina},
+  school = {Carnegie Mellon University},
+  year={2022},
+  abstract = "Non-standard language such as novel words or creative spellings of existing ones often occurs in natural text corpora, posing significant challenges for natural language processing (NLP) models. While humans can successfully infer the meaning communicated in such non-standard ways, NLP models largely discard linguistic innovation as noise, ignoring its fundamentally non-random nature and losing valuable context. In this thesis, we focus on computational modeling of such creative phenomena, aiming to both improve the automatic processing of non-standardized text data and to learn more about the linguistic and cognitive factors that allow humans to produce and understand novel linguistic items. We present empirical studies of several phenomena under the umbrella of non-standard language, characterized in terms of different linguistic units (orthographic, morphological, or lexical) and considered at different levels of granularity (from individual users to entire dialects or languages). First, we show how idiosyncratic spelling preferences reveal information about the user, with an application to the bibliographic task of identifying typesetters of historical printed documents. Second, we discuss the common patterns in user-specific orthographies and demonstrate that incorporating these patterns helps with unsupervised conversion of idiosyncratically romanized text into the language's native orthography. Third, we consider word emergence in a dialect or language as a whole and, in two diachronic corpora studies, model the language-internal and language-external factors that drive it. Finally, we look at how continuous emergence of novel words is reconciled with the existing system of morphological rules, focusing on generalization to unseen lemmas in morphological inflection in several languages.",
+  pdf="https://www.lti.cs.cmu.edu/people/alumni/alumni-thesis/ryskina-maria-phd.pdf"
 }

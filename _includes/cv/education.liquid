@@ -1,0 +1,52 @@
+{% comment %}
+  Unified education entry renderer for both RenderCV and JSONResume formats
+  Handles both:
+  - RenderCV: institution, area, studyType (or degree), start_date, end_date, location, courses, highlights
+  - JSONResume: institution, area, studyType, startDate, endDate, location, courses, highlights
+{% endcomment %}
+
+<ul class="card-text font-weight-light list-group list-group-flush cv-entry-list">
+  {% for entry in entries %}
+    {% assign degree = entry.degree | default: entry.studyType | strip %}
+    <li class="list-group-item">
+      <div class="cv-entry cv-entry-with-degree">
+        <div>
+          {% if degree != '' %}
+            <span class="badge font-weight-bold danger-color-dark align-middle" style="min-width: 75px">{{ degree }}</span>
+          {% endif %}
+        </div>
+        <div>
+          {% if entry.institution %}
+            <h6 class="title font-weight-bold">
+              {% if entry.url %}
+                <a href="{{ entry.url }}">{{ entry.institution }}</a>
+              {% else %}
+                {{ entry.institution }}
+              {% endif %}
+            </h6>
+          {% endif %}
+
+          {% if entry.area %}
+            <h6 class="cv-entry-subtitle">{{ entry.area }}</h6>
+          {% endif %}
+
+          {% if entry.courses or entry.highlights %}
+            <ul class="items">
+              {% for item in entry.courses %}
+                <li>
+                  <span class="item">{{ item }}</span>
+                </li>
+              {% endfor %}
+              {% for item in entry.highlights %}
+                <li class="cv-entry-highlight">
+                  <span class="item">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+        {% include cv/entry-meta.liquid entry=entry %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

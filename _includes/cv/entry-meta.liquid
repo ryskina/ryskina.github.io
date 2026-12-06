@@ -1,0 +1,23 @@
+{% assign location = include.entry.location | strip %}
+{% assign start_date = include.entry.start_date | default: include.entry.startDate | strip %}
+{% assign end_date = include.entry.end_date | default: include.entry.endDate | strip %}
+{% assign point_date = include.entry.date | default: include.entry.releaseDate | strip %}
+{% assign date_label = point_date | split: '-' | first %}
+{% if start_date != '' %}
+  {% assign start_year = start_date | split: '-' | first %}
+  {% assign end_year = end_date | split: '-' | first | default: 'Present' %}
+  {% assign date_label = start_year | append: ' - ' | append: end_year %}
+{% endif %}
+{% if location != '' or date_label %}
+  <div class="cv-entry-meta">
+    {% if location != '' %}
+      <div>
+        <i class="fa-solid fa-location-dot iconlocation" aria-hidden="true"></i>
+        {{ location }}
+      </div>
+    {% endif %}
+    {% if date_label %}
+      <div>{{ date_label }}</div>
+    {% endif %}
+  </div>
+{% endif %}

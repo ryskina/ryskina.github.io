@@ -2,38 +2,25 @@
 layout: page
 permalink: /publications/
 title: publications
-description:
-years: [2025, 2023, 2022, 2021, 2020, 2019, 2017]
+description: "* denotes equal contribution"
 nav: true
-nav_order: 1
+nav_order: 2
 ---
+
+<!-- _pages/publications.md -->
+
+<article>
+<p>
+  Selected publications; see my <a href="https://scholar.google.com/citations?user=s9kWzyQAAAAJ" style="color:var(--global-theme-color)">Google Scholar</a> for a full list.
+</p>
+</article>
+
+<!-- Bibsearch Feature -->
 
 {% include bib_search.liquid %}
 
-<!-- _pages/publications.md -->
 <div class="publications">
 
-<p style="font-size: 0.875rem;margin-top: -1.5rem">
-  <span style="color:var(--global-theme-color)">*</span> denotes equal contribution
-</p>
+{% bibliography %}
 
-<!-- <h1>published papers</h1> -->
-
-{% assign years = "2026, 2025, 2023, 2022, 2021, 2020, 2019, 2017" | split: ", " %}
-{%- for y in years %}
-  <!-- <h2 class="year">{{y}}</h2> -->
-  {% bibliography -f papers -q @*[year={{y}}]* %}
-{% endfor %}
-
-<h1>dissertation</h1>
-
-{% bibliography -f thesis %}
-
-
-<h1>preprints & other</h1>
-
-{% assign years = "2024, 2022, 2021" | split: ", " %}
-{%- for y in years %}
-  <!-- <h2 class="year">{{y}}</h2> -->
-  {% bibliography -f preprints -q @*[year={{y}}]* %}
-{% endfor %}
+</div>
